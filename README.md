@@ -2,6 +2,8 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+Use Node **22.23.4** (the version used by the Amplify build) and **Yarn Classic 1.22.22**. Run `nvm use` before installing. The manifest also allows Node 24 for Amplify SSR compatibility.
+
 First, run the development server:
 
 ```bash
@@ -104,6 +106,10 @@ To learn more about Next.js, take a look at the following resources:
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+
+## Amplify build
+
+Amplify should install with Yarn Classic (`yarn install --frozen-lockfile`), run `yarn build`, and publish the Next.js SSR output from `.next`. The build does not need a Resend key; the contact endpoint still needs `RESEND_KEY` in the server runtime to send email. Without it, the endpoint returns a temporary-unavailable response.
 
 ## Deploy on Vercel
 
